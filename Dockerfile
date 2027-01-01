@@ -21,7 +21,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
 # ---- runner ----
-FROM nginx:1.31-alpine AS runner
+FROM nginx:1.30-alpine AS runner
 
 # Replace the default nginx config with our SPA-aware one
 COPY nginx.conf /etc/nginx/nginx.conf
@@ -38,6 +38,6 @@ USER nginx
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://localhost:3000 || exit 1
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1:3000 || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]

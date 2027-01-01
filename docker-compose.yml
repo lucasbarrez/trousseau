@@ -10,18 +10,15 @@ services:
     #    Comment out `build:` above and uncomment the line below:
     # image: ghcr.io/lucasbarrez/trousseau:latest
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3000"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 20s
 
-    # If you front this with Pangolin / Traefik / Caddy on a shared Docker
-    # network, remove the `ports:` block above and uncomment below:
-    #
+    # No `ports:` here: Docker bypasses the host firewall, so a published port
+    # would be reachable from the Internet without going through the proxy.
     networks:
       - pangolin
 
